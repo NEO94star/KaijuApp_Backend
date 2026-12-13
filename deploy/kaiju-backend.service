@@ -1,0 +1,16 @@
+[Unit]
+Description=Kaiju Backend API
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/backend/KaijuApp_Backend
+EnvironmentFile=/home/ubuntu/backend/KaijuApp_Backend/.env
+ExecStart=/usr/bin/java -jar /home/ubuntu/backend/KaijuApp_Backend/target/kaiju-backend-1.0.0.jar
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

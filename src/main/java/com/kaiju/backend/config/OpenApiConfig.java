@@ -14,7 +14,7 @@ import java.util.List;
 public class OpenApiConfig {
     @Bean
     public OpenAPI openAPI(
-            @Value("${app.public-base-url:http://184.192.5.101:8080}") String publicBaseUrl) {
+            @Value("${app.public-base-url:http://32.193.234.229:8080}") String publicBaseUrl) {
         return new OpenAPI()
             .info(new Info()
                 .title("Kaiju Backend API")

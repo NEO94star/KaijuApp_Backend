@@ -9,32 +9,46 @@ misma instancia.
 
 ## Configuración
 
-Elastic IP configurada: `184.192.5.101`
+Elastic IP configurada: `32.193.234.229`
 
 URL pública del backend:
 
 ```text
-http://184.192.5.101:8080
+http://32.193.234.229:8080
 ```
 
 En Android usa esa URL mientras se pruebe HTTP:
 
 ```text
-BASE_URL="http://184.192.5.101:8080/"
+BASE_URL="http://32.193.234.229:8080/"
 ```
 
-La instancia incluye un `.env` local con los datos reales de Aurora. Este archivo está
-incluido en `.gitignore`. Mantén permisos restrictivos:
+Configura un `.env` local con las credenciales de Aurora. Este archivo está incluido
+en `.gitignore` y no debe subirse al repositorio. Mantén permisos restrictivos:
 
 ```bash
 cp .env.example .env
 chmod 600 .env
 ```
 
+La app Android usa HTTP para pruebas; para producción, sirve la API sobre HTTPS.
+El puerto TCP 8080 debe estar permitido en el grupo de seguridad de EC2. El grupo
+de seguridad de RDS debe permitir TCP 5432 desde el grupo de seguridad de EC2 (no
+desde su IP pública).
+
 Ejecutar:
 
 ```bash
 ./run.sh
+```
+
+Para instalar el backend como servicio persistente en esta EC2:
+
+```bash
+mvn package
+sudo install -m 644 deploy/kaiju-backend.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now kaiju-backend
 ```
 
 También puedes ejecutar con Docker:

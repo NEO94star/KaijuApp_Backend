@@ -35,4 +35,4 @@ springdoc:
     tags-sorter: alpha
 
 app:
-  public-base-url: ${PUBLIC_BASE_URL:http://184.192.5.101:8080}
+  public-base-url: ${PUBLIC_BASE_URL:http://32.193.234.229:8080}
